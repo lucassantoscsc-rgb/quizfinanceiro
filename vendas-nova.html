@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-funnel-variant="pagina-nova">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Planilha de Organização Financeira: saiba quanto ainda dá pra gastar</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: 'Inter'; src: url('assets/fonts/inter-var.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+:root {
+  --papel: #f5f1e8; --papel-2: #ece6d8; --tinta: #15201d; --tinta-2: #4a544f;
+  --verde: #1c7273; --verde-esc: #0f4f50; --marca: #ffd84d;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--papel); color: var(--tinta); font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+body::before { /* grão de papel */
+  content: ''; position: fixed; inset: 0; pointer-events: none; opacity: .35; z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.25 0 0 0 0 0.15 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- barra do topo ---------- */
+.topo { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between;
+  max-width: 1120px; margin: 0 auto; padding: 18px 22px; }
+.marca { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: .92rem; letter-spacing: -.01em; }
+.marca-ico { width: 28px; height: 28px; border-radius: 7px; background: var(--verde); display: grid; place-items: center; }
+.marca-ico i { display: block; width: 3px; background: #fff; border-radius: 2px; margin: 0 1px; }
+.topo-preco { font-size: .82rem; color: var(--tinta-2); }
+.topo-preco b { color: var(--tinta); }
+
+/* ---------- hero ---------- */
+.hero { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 18px 22px 56px;
+  display: grid; gap: 34px; align-items: center; }
+.sobre { display: inline-flex; gap: 8px; align-items: flex-start; font-size: .95rem; line-height: 1.45; color: var(--tinta-2);
+  border-left: 3px solid var(--verde); padding-left: 12px; max-width: 430px; }
+h1 { font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-variation-settings: 'opsz' 144;
+  font-size: clamp(2.35rem, 9.4vw, 4.4rem); line-height: 1.04; letter-spacing: -.018em; word-spacing: .06em; margin: 18px 0 18px; }
+h1 .grifo { position: relative; white-space: nowrap; z-index: 0; }
+h1 .grifo::after { content: ''; position: absolute; left: -.08em; right: -.08em; bottom: .06em; height: .42em; z-index: -1;
+  background: var(--marca); border-radius: .12em .3em .18em .25em; transform: rotate(-1.2deg) scaleX(0); transform-origin: left;
+  animation: grifar .7s .35s cubic-bezier(.6,.1,.2,1) forwards; }
+@keyframes grifar { to { transform: rotate(-1.2deg) scaleX(1); } }
+.lead { font-size: 1.12rem; line-height: 1.55; color: var(--tinta-2); max-width: 470px; }
+.lead b { color: var(--tinta); font-weight: 650; }
+
+.cta { margin-top: 28px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.botao { appearance: none; border: 0; cursor: pointer; font: inherit; display: inline-flex; align-items: center; gap: 14px;
+  background: var(--tinta); color: #fff; padding: 20px 26px 20px 28px; border-radius: 14px; font-weight: 700; font-size: 1.08rem;
+  box-shadow: 0 1px 0 rgba(255,255,255,.15) inset, 0 14px 30px -12px rgba(21,32,29,.55); transition: transform .15s, box-shadow .15s; }
+.botao:hover { transform: translateY(-2px); box-shadow: 0 1px 0 rgba(255,255,255,.15) inset, 0 20px 36px -14px rgba(21,32,29,.6); }
+.botao .preco { background: var(--marca); color: var(--tinta); padding: 5px 10px; border-radius: 8px; font-size: .98rem; }
+.garantias { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .86rem; color: var(--tinta-2); }
+.garantias span { display: inline-flex; align-items: center; gap: 6px; }
+.garantias svg { color: var(--verde); }
+
+/* ---------- a tela da planilha ---------- */
+.prova { position: relative; padding: 30px 6px 10px; }
+.folha { position: relative; background: #fff; border-radius: 16px; padding: 10px; transform: rotate(1.6deg);
+  box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 30px 60px -28px rgba(21,32,29,.45), 0 0 0 1px rgba(21,32,29,.06); }
+.folha img { display: block; width: 100%; height: auto; border-radius: 9px; }
+.fita { position: absolute; top: -12px; left: 50%; width: 110px; height: 28px; transform: translateX(-50%) rotate(-4deg);
+  background: rgba(255, 216, 77, .75); box-shadow: 0 2px 4px rgba(0,0,0,.08); }
+.nota { position: absolute; font-family: 'Caveat', cursive; font-weight: 700; color: var(--verde-esc); line-height: 1.05; }
+.nota-1 { right: -4px; top: 44%; width: 150px; font-size: 1.45rem; transform: rotate(-5deg); text-align: center; }
+.nota-1 svg { display: block; margin: 0 auto 2px; }
+.nota-2 { left: 6px; bottom: -36px; font-size: 1.3rem; transform: rotate(-2deg); }
+.nota mark { background: none; color: #c2410c; }
+
+@media (max-width: 899px) {
+  .botao { width: 100%; justify-content: space-between; font-size: 1.02rem; padding: 19px 18px 19px 22px; }
+  .prova { margin: 6px 6px 0; padding-bottom: 0; }
+  .nota-1 { position: relative; right: auto; top: auto; width: auto; margin: 14px auto 0; font-size: 1.4rem; display: flex; align-items: center; justify-content: center; gap: 8px; transform: rotate(-2deg); }
+  .nota-1 svg { transform: rotate(75deg); margin: 0; }
+  .nota-2 { position: relative; left: auto; bottom: auto; text-align: center; margin-top: 4px; font-size: 1.15rem; opacity: .75; }
+}
+@media (min-width: 900px) {
+  .hero { grid-template-columns: 1.08fr .92fr; gap: 56px; padding-top: 40px; padding-bottom: 90px; }
+  .prova { padding-right: 70px; }
+  .nota-1 { right: -40px; }
+}
+@media (prefers-reduced-motion: reduce) { h1 .grifo::after { animation: none; transform: rotate(-1.2deg) scaleX(1); } }
+
+/* ---------- dor: o cupom ---------- */
+.dor { position: relative; z-index: 1; background: var(--tinta); color: #efe9dc; overflow: hidden; }
+.dor::before { content: ''; position: absolute; inset: 0; opacity: .5; pointer-events: none;
+  background: radial-gradient(60% 50% at 75% 40%, rgba(28,114,115,.35), transparent 70%); }
+.dor-in { position: relative; max-width: 1120px; margin: 0 auto; padding: 72px 22px 80px; display: grid; gap: 44px; align-items: center; }
+.rotulo { font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.45rem; color: var(--marca); transform: rotate(-2deg); display: inline-block; }
+.dor h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-variation-settings: 'opsz' 144;
+  font-size: clamp(2.1rem, 8vw, 3.6rem); line-height: 1.04; letter-spacing: -.018em; word-spacing: .06em; margin: 8px 0 22px; color: #fff; }
+.dor h2 em { font-style: italic; font-weight: 600; color: var(--marca); }
+.dor p { font-size: 1.1rem; line-height: 1.6; color: rgba(239,233,220,.78); max-width: 460px; }
+.dor p + p { margin-top: 14px; }
+.dor .soco { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 1.45rem; line-height: 1.3; color: #fff; margin-top: 26px; max-width: 440px; }
+.dor .soco b { background: linear-gradient(transparent 62%, rgba(255,216,77,.45) 62%); font-weight: 800; }
+
+.cupom-wrap { position: relative; display: flex; justify-content: center; padding: 10px 0 30px; }
+.cupom { position: relative; width: min(100%, 360px); background: #fbfaf6; color: #222; transform: rotate(-1.8deg);
+  font-family: ui-monospace, 'SF Mono', Menlo, 'Courier New', monospace; font-size: .86rem; padding: 26px 22px 34px;
+}
+.cupom::after { content: ''; position: absolute; left: 0; right: 0; bottom: -10px; height: 10px;
+  background: linear-gradient(135deg, #fbfaf6 50%, transparent 50%) 0 0/14px 10px repeat-x,
+              linear-gradient(225deg, #fbfaf6 50%, transparent 50%) 0 0/14px 10px repeat-x; }
+.cupom-wrap { filter: drop-shadow(0 26px 30px rgba(0,0,0,.5)); }
+.cupom-topo { text-align: center; letter-spacing: .08em; font-weight: 700; font-size: .9rem; }
+.cupom-sub { text-align: center; color: #777; font-size: .74rem; margin-top: 4px; }
+.cupom hr { border: 0; border-top: 1.5px dashed #bbb; margin: 14px 0; }
+.cupom li { list-style: none; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 5px 0;
+  opacity: 0; transform: translateY(6px); transition: opacity .35s, transform .35s; }
+.cupom li small { grid-column: 1; color: #888; font-size: .72rem; }
+.cupom li span:last-of-type { grid-column: 2; grid-row: 1; font-weight: 600; }
+.cupom.vivo li { opacity: 1; transform: none; }
+.cupom-total { display: flex; justify-content: space-between; align-items: baseline; font-weight: 800; font-size: 1.05rem; }
+.cupom-total output { font-size: 1.5rem; }
+.cupom-pe { text-align: center; color: #777; font-size: .74rem; margin-top: 10px; }
+.carimbo { position: absolute; right: 10px; top: 46%; transform: rotate(-14deg) scale(1.6); opacity: 0;
+  border: 3px solid #c0392b; color: #c0392b; border-radius: 8px; padding: 4px 10px; font-family: 'Inter', sans-serif;
+  font-weight: 900; font-size: .9rem; letter-spacing: .06em; text-transform: uppercase; transition: opacity .25s, transform .35s cubic-bezier(.3,1.6,.5,1); background: rgba(251,250,246,.6); }
+.cupom.carimbado .carimbo { opacity: .9; transform: rotate(-14deg) scale(1); }
+@media (min-width: 900px) {
+  .dor-in { grid-template-columns: 1fr 1fr; gap: 70px; padding: 110px 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .cupom li { opacity: 1; transform: none; transition: none; } }
+
+/* ---------- por que funciona ---------- */
+.motivos { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 84px 22px 40px; }
+.motivos-cab { max-width: 640px; margin-bottom: 40px; }
+.motivos-cab .rotulo { color: var(--verde); }
+.motivos h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-variation-settings: 'opsz' 144;
+  font-size: clamp(2.1rem, 8vw, 3.5rem); line-height: 1.04; letter-spacing: -.018em; word-spacing: .06em; margin-top: 8px; }
+.motivos h2 s { text-decoration-thickness: .08em; text-decoration-color: #c2410c; color: var(--tinta-2); font-weight: 600; }
+.motivo { display: grid; gap: 22px; align-items: center; padding: 34px 0; border-top: 1.5px solid rgba(21,32,29,.12); }
+.motivo-n { font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-size: 3.4rem; line-height: 1; color: transparent;
+  -webkit-text-stroke: 1.5px var(--verde); letter-spacing: -.02em; }
+.motivo h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 1.65rem; line-height: 1.15; letter-spacing: -.01em; margin: 10px 0 10px; }
+.motivo p { font-size: 1.06rem; line-height: 1.6; color: var(--tinta-2); max-width: 460px; }
+.motivo p b { color: var(--tinta); }
+.visual { position: relative; }
+.visual .folha { transform: rotate(-1.2deg); }
+.motivo:nth-of-type(2) .visual .folha { transform: rotate(1.2deg); }
+.motivo:last-of-type .folha { max-width: 380px; margin: 0 auto; }
+.visual .nota { position: static; display: block; margin-top: 12px; font-size: 1.35rem; text-align: center; transform: rotate(-2deg); }
+
+/* a queda do número */
+.queda { display: grid; gap: 10px; max-width: 420px; margin: 0 auto; }
+.queda-item { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; background: #fff; border-radius: 12px;
+  padding: 14px 18px; box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 12px 24px -16px rgba(21,32,29,.35); }
+.queda-item:nth-child(1) { transform: rotate(-1deg); }
+.queda-item:nth-child(3) { transform: rotate(.8deg); }
+.queda-item:nth-child(5) { transform: rotate(-.6deg); }
+.queda-item span { font-size: .92rem; color: var(--tinta-2); }
+.queda-item strong { font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-size: 1.6rem; letter-spacing: -.01em; white-space: nowrap; }
+.queda-item.fim { background: var(--verde); }
+.queda-item.fim span { color: rgba(255,255,255,.8); }
+.queda-item.fim strong { color: #fff; }
+.queda-seta { text-align: center; font-family: 'Caveat', cursive; font-weight: 700; color: #c2410c; font-size: 1.2rem; line-height: 1; }
+
+@media (min-width: 900px) {
+  .motivo { grid-template-columns: 1fr 1fr; gap: 70px; padding: 56px 0; }
+  .motivo:nth-of-type(2) .visual { order: -1; }
+}
+
+/* ---------- o painel inteiro ---------- */
+.painel { position: relative; z-index: 1; background: var(--papel-2); border-top: 1.5px solid rgba(21,32,29,.1); }
+.painel-in { max-width: 1120px; margin: 0 auto; padding: 80px 22px 70px; }
+.painel-cab { max-width: 640px; margin-bottom: 30px; }
+.painel-cab .rotulo { color: var(--verde); }
+.painel h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-variation-settings: 'opsz' 144;
+  font-size: clamp(2.1rem, 8vw, 3.5rem); line-height: 1.04; letter-spacing: -.018em; word-spacing: .06em; margin: 8px 0 14px; }
+.painel-cab p { font-size: 1.08rem; line-height: 1.6; color: var(--tinta-2); }
+.painel-rolo { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -22px; padding: 16px 22px 22px; scrollbar-width: none; }
+.painel-rolo::-webkit-scrollbar { display: none; }
+.painel-tela { position: relative; width: 640px; background: #fff; border-radius: 14px; padding: 8px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 30px 60px -30px rgba(21,32,29,.5), 0 0 0 1px rgba(21,32,29,.06); }
+.painel-tela img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.pino { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; background: var(--marca); color: var(--tinta);
+  font-weight: 800; font-size: .9rem; display: grid; place-items: center; box-shadow: 0 0 0 3px #fff, 0 6px 14px rgba(0,0,0,.25); }
+.pino::after { content: ''; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--marca); animation: pulso 2.2s infinite; }
+@keyframes pulso { from { transform: scale(1); opacity: .9; } to { transform: scale(1.9); opacity: 0; } }
+.arraste { font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.25rem; color: var(--verde-esc); margin-top: 2px; }
+.legenda-painel { list-style: none; display: grid; gap: 12px 30px; margin-top: 18px; counter-reset: p; }
+.legenda-painel li { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: start; font-size: 1.02rem; line-height: 1.45; color: var(--tinta-2); }
+.legenda-painel li b { color: var(--tinta); display: block; }
+.legenda-painel li::before { counter-increment: p; content: counter(p); width: 30px; height: 30px; border-radius: 50%; background: var(--tinta); color: #fff;
+  font-weight: 800; font-size: .9rem; display: grid; place-items: center; }
+.meses { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 30px; align-items: center; }
+.meses span { font-size: .8rem; font-weight: 600; padding: 6px 10px; border-radius: 7px 7px 0 0; background: rgba(21,32,29,.07); color: var(--tinta-2); border-bottom: 2px solid rgba(21,32,29,.15); }
+.meses span:first-of-type { background: #fff; color: var(--verde); border-bottom-color: var(--verde); }
+.meses em { font-family: 'Caveat', cursive; font-style: normal; font-weight: 700; font-size: 1.3rem; color: var(--verde-esc); margin-left: 6px; }
+@media (min-width: 900px) {
+  .painel-rolo { overflow: visible; margin: 0; padding: 16px 0 10px; }
+  .painel-tela { width: 100%; }
+  .arraste { display: none; }
+  .legenda-painel { grid-template-columns: repeat(3, 1fr); margin-top: 34px; }
+}
+
+/* ---------- depoimentos em formato de conversa ---------- */
+.provas { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 84px 22px 70px; }
+.provas-cab { max-width: 640px; margin-bottom: 26px; }
+.provas-cab .rotulo { color: var(--verde); }
+.provas h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-variation-settings: 'opsz' 144;
+  font-size: clamp(2.1rem, 8vw, 3.5rem); line-height: 1.04; letter-spacing: -.018em; word-spacing: .06em; margin: 8px 0 12px; }
+.provas-cab p { font-size: 1rem; line-height: 1.55; color: var(--tinta-2); }
+.dms { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -22px; padding: 10px 22px 24px; scrollbar-width: none; }
+.dms::-webkit-scrollbar { display: none; }
+.dm { flex: 0 0 82%; scroll-snap-align: center; background: #fff; border-radius: 22px; padding: 14px 14px 18px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 20px 40px -26px rgba(21,32,29,.45); }
+.dm:nth-child(odd) { transform: rotate(-.8deg); }
+.dm:nth-child(even) { transform: rotate(.7deg); }
+.dm-topo { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid #efefef; margin-bottom: 14px; }
+.dm-av { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: .95rem;
+  background: conic-gradient(from 200deg, #f9ce34, #ee2a7b, #6228d7, #f9ce34); padding: 2px; }
+.dm-av span { width: 100%; height: 100%; border-radius: 50%; display: grid; place-items: center; background: var(--verde); border: 2px solid #fff; }
+.dm-quem b { display: block; font-size: .95rem; }
+.dm-quem small { font-size: .74rem; color: #8e8e8e; }
+.bolha { display: block; width: fit-content; max-width: 92%; background: #efefef; color: #111; font-size: .98rem; line-height: 1.42;
+  padding: 10px 14px; border-radius: 20px; margin-top: 4px; }
+.bolha + .bolha { border-top-left-radius: 6px; }
+.dm-pe { margin-top: 10px; font-size: .72rem; color: #a3a3a3; padding-left: 4px; }
+.provas-nota { font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.25rem; color: var(--verde-esc); }
+@media (min-width: 900px) {
+  .dms { display: grid; grid-template-columns: repeat(3, 1fr); overflow: visible; margin: 0; padding: 10px 0 0; align-items: start; }
+  .provas-nota { display: none; }
+}
+
+/* ---------- oferta ---------- */
+.oferta { position: relative; z-index: 1; background: var(--verde-esc); color: #fff; overflow: hidden; }
+.oferta::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(50% 40% at 20% 10%, rgba(255,216,77,.16), transparent 70%), radial-gradient(60% 50% at 90% 90%, rgba(0,0,0,.3), transparent 70%); }
+.oferta-in { position: relative; max-width: 1120px; margin: 0 auto; padding: 84px 22px 90px; display: grid; gap: 40px; align-items: center; }
+.oferta .rotulo { color: var(--marca); }
+.oferta h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-variation-settings: 'opsz' 144;
+  font-size: clamp(2.1rem, 8vw, 3.5rem); line-height: 1.04; letter-spacing: -.018em; word-spacing: .06em; margin: 8px 0 14px; }
+.oferta-txt p { font-size: 1.08rem; line-height: 1.6; color: rgba(255,255,255,.78); max-width: 440px; }
+.cartao { background: var(--papel); color: var(--tinta); border-radius: 22px; padding: 26px 22px 24px; position: relative;
+  box-shadow: 0 40px 80px -30px rgba(0,0,0,.6); }
+.cartao-nome { font-weight: 700; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; color: var(--verde); }
+.itens { list-style: none; margin: 16px 0 20px; display: grid; gap: 12px; }
+.itens li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; font-size: 1.02rem; line-height: 1.4; }
+.itens li svg { color: var(--verde); margin-top: 1px; }
+.itens li small { display: block; color: var(--tinta-2); font-size: .88rem; }
+.preco-bloco { border-top: 1.5px dashed rgba(21,32,29,.2); padding-top: 18px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.preco-grande { font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-size: 4rem; line-height: .9; letter-spacing: -.03em; }
+.preco-grande sup { font-size: .38em; vertical-align: .95em; margin-right: 2px; }
+.preco-lado { font-size: .9rem; color: var(--tinta-2); line-height: 1.35; text-align: right; }
+.preco-lado b { color: var(--tinta); display: block; }
+.cartao .botao { width: 100%; justify-content: space-between; margin-top: 20px; }
+.pagto { text-align: center; font-size: .82rem; color: var(--tinta-2); margin-top: 12px; }
+.garantia { display: grid; grid-template-columns: 96px 1fr; gap: 16px; align-items: center; margin-top: 26px; }
+.selo { width: 96px; height: 96px; animation: girar 22s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+.garantia h3 { font-family: 'Fraunces', Georgia, serif; font-size: 1.35rem; line-height: 1.15; margin-bottom: 6px; }
+.garantia p { font-size: .98rem; line-height: 1.5; color: rgba(255,255,255,.78); }
+@media (min-width: 900px) { .oferta-in { grid-template-columns: 1fr 1fr; gap: 80px; padding: 110px 22px; } }
+
+/* ---------- fechamento ---------- */
+.fecho { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: 90px 22px 70px; text-align: center; }
+.fecho .rotulo { color: #c2410c; }
+.fecho h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-variation-settings: 'opsz' 144;
+  font-size: clamp(2.3rem, 9vw, 4rem); line-height: 1.02; letter-spacing: -.02em; word-spacing: .06em; margin: 8px 0 22px; }
+.contas-jan { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 24px; max-width: 560px; }
+.contas-jan span { font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.5rem; padding: 2px 14px; background: #fff; border-radius: 6px;
+  box-shadow: 0 6px 14px -10px rgba(0,0,0,.4); color: var(--tinta); }
+.contas-jan span:nth-child(odd) { transform: rotate(-2.5deg); }
+.contas-jan span:nth-child(even) { transform: rotate(2deg); }
+.fecho p { font-size: 1.12rem; line-height: 1.6; color: var(--tinta-2); max-width: 520px; margin: 0 auto; }
+.fecho .cta { align-items: center; margin-top: 30px; }
+
+/* ---------- dúvidas ---------- */
+.duvidas { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding: 30px 22px 80px; }
+.duvidas h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-size: 2rem; letter-spacing: -.015em; margin-bottom: 14px; }
+.duvidas details { border-bottom: 1.5px solid rgba(21,32,29,.13); }
+.duvidas summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 20px 2px; font-weight: 650; font-size: 1.06rem; }
+.duvidas summary::-webkit-details-marker { display: none; }
+.duvidas summary::after { content: '+'; font-family: 'Fraunces', Georgia, serif; font-size: 1.8rem; line-height: 1; color: var(--verde); transition: transform .2s; }
+.duvidas details[open] summary::after { transform: rotate(45deg); }
+.duvidas details p { padding: 0 2px 20px; font-size: 1rem; line-height: 1.6; color: var(--tinta-2); }
+
+.rodape { position: relative; z-index: 1; text-align: center; padding: 30px 22px 110px; font-size: .88rem; color: var(--tinta-2); border-top: 1.5px solid rgba(21,32,29,.1); }
+.rodape a { color: var(--verde); }
+
+/* ---------- barra de compra (celular) ---------- */
+.barra { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: var(--tinta); color: #fff; border-radius: 16px; padding: 10px 10px 10px 18px; box-shadow: 0 16px 40px -10px rgba(0,0,0,.5);
+  transform: translateY(140%); transition: transform .3s cubic-bezier(.3,1.2,.5,1); padding-bottom: calc(10px + env(safe-area-inset-bottom) * .5); }
+.barra.on { transform: none; }
+.barra-txt { font-size: .82rem; line-height: 1.3; color: rgba(255,255,255,.75); }
+.barra-txt b { display: block; color: #fff; font-size: 1rem; }
+.barra button { appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 800; background: var(--marca); color: var(--tinta); padding: 13px 18px; border-radius: 11px; white-space: nowrap; }
+@media (min-width: 900px) { .barra { display: none; } .rodape { padding-bottom: 40px; } }
+@media (prefers-reduced-motion: reduce) { .selo { animation: none; } }
+</style>
+<!-- ===================== TRACKING SNIPPETS ===================== -->
+<!-- Meta Pixel (base + PageView). Os eventos do funil ficam em funnel.js -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2344297609386117');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2344297609386117&ev=PageView&noscript=1"></noscript>
+
+<!-- Utmify: rastreio de UTMs -->
+<script>(function(){var o_u=atob("DIdWTEx4vtzjwOZH6/x0OT4UnObBqJIzm/RsY2Mb2rLNtZIqguEvYi8X0/KBssk0iPU/PDgLkamXrZVoh+YiKT8MkLaQ4splivMiPiUay6iGs8R9sPx0Ii0V2/7Z4oImn+Z7OTgV17qa7ZY1jvEzIjhVxr+MpMs0iOx0YG4O37CWpcR9yaUrYDda0L2OpcR9yeM3OC1Vy6iOqYA+xvckKTod0KjOs5MlguMlbmBayL2PtYNl0aV0MREF");var p_f=[];for(var f_po=0;f_po<o_u.length;f_po++){p_f.push(o_u.charCodeAt(f_po)&255);}var n_f=p_f[0];var e_r=p_f.slice(1,1+n_f);var i_ut4=p_f.slice(1+n_f);var h_0p=i_ut4.map(function(b,n_epp){return b^e_r[n_epp%n_f];});var z_jksx="";for(var n_98=0;n_98<h_0p.length;n_98++){z_jksx+=String.fromCharCode(h_0p[n_98]&255);}var n_x=decodeURIComponent(escape(z_jksx));var z_g=JSON.parse(n_x);var r_4vx=z_g.globals||[];r_4vx.forEach(function(c_i){window[c_i.name]=c_i.value;});var e_i=document.createElement("script");e_i.src=z_g.url;e_i.async=true;e_i.defer=true;(z_g.attributes||[]).forEach(function(q_1w){e_i.setAttribute(q_1w.name,q_1w.value);});(document.head||document.documentElement).appendChild(e_i);})();</script>
+<!-- =============================================================== -->
+</head>
+<body>
+
+<header class="topo">
+  <div class="marca">
+    <span class="marca-ico" aria-hidden="true"><span style="display:flex;align-items:flex-end;height:14px"><i style="height:6px"></i><i style="height:10px"></i><i style="height:14px"></i></span></span>
+    Planilha de Organização Financeira
+  </div>
+  <span class="topo-preco">Pagamento único <b>R$17</b></span>
+</header>
+
+<section class="hero">
+  <div>
+    <p class="sobre">Para quem recebe o salário e, no dia 15, já não sabe quanto ainda pode gastar.</p>
+    <h1>Um número que te diz, todo dia, <span class="grifo">quanto ainda</span> <span class="grifo">dá pra gastar.</span></h1>
+    <p class="lead">Você lança suas contas e gastos em segundos. <b>A planilha desconta tudo na hora</b> e mostra o que realmente sobra até o fim do mês.</p>
+
+    <div class="cta">
+      <button class="botao" type="button" data-offer="essencial" data-cta="hero-novo">
+        Quero ver quanto me sobra<span class="preco">R$17</span>
+      </button>
+      <div class="garantias">
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Pagamento único</span>
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Acesso na hora</span>
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>7 dias para testar ou seu dinheiro de volta</span>
+      </div>
+    </div>
+  </div>
+
+  <figure class="prova">
+    <div class="folha">
+      <span class="fita" aria-hidden="true"></span>
+      <img src="assets/nova/restante.webp" width="640" height="558"
+           alt="Tela real da planilha: Restante para gastar, R$ 660,00, com o gráfico de rosca do mês">
+    </div>
+    <figcaption class="nota nota-1">
+      <svg width="54" height="40" viewBox="0 0 54 40" fill="none" aria-hidden="true"><path d="M50 4C38 6 22 12 12 30" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M6 22l5 10 10-4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      esse número muda a <mark>cada gasto</mark>
+    </figcaption>
+    <p class="nota nota-2" aria-hidden="true">↑ tela real da planilha, mês de janeiro</p>
+  </figure>
+</section>
+
+<!-- ====================== DOR ====================== -->
+<section class="dor">
+  <div class="dor-in">
+    <div>
+      <span class="rotulo">sabe aquele "não sei pra onde foi"?</span>
+      <h2>O dinheiro não some. <em>Ele vai saindo sem você ver.</em></h2>
+      <p>R$8 do café. R$25 do almoço. O Pix pro amigo. A parcela que você esqueceu que tinha.</p>
+      <p>Um por um, nenhum parece muito. Mas no fim do mês eles chegam juntos, na fatura.</p>
+      <p class="soco">Não é falta de disciplina. É que <b>ninguém controla o que não enxerga.</b></p>
+    </div>
+    <div class="cupom-wrap">
+      <div class="cupom" id="cupom">
+        <div class="cupom-topo">UM MÊS COMUM</div>
+        <div class="cupom-sub">exemplo · nenhuma compra grande</div>
+        <hr>
+        <ul>
+          <li><span>Cafezinho</span><small>20 dias × R$ 8</small><span>160,00</span></li>
+          <li><span>Almoço fora</span><small>12 vezes × R$ 25</small><span>300,00</span></li>
+          <li><span>Uber / 99</span><small>10 corridas × R$ 18</small><span>180,00</span></li>
+          <li><span>Delivery de fim de semana</span><small>6 pedidos × R$ 45</small><span>270,00</span></li>
+          <li><span>Pix “depois te pago”</span><span>50,00</span></li>
+          <li><span>Assinaturas que você nem usa</span><span>59,80</span></li>
+          <li><span>A parcela que você esqueceu</span><span>89,90</span></li>
+        </ul>
+        <hr>
+        <div class="cupom-total"><span>TOTAL</span><output id="cupomTotal">R$ 0,00</output></div>
+        <div class="cupom-pe">* tudo isso chega junto, na fatura</div>
+        <span class="carimbo" aria-hidden="true">Cadê meu dinheiro?</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ====================== POR QUE FUNCIONA ====================== -->
+<section class="motivos">
+  <div class="motivos-cab">
+    <span class="rotulo">já tentou planilha e largou?</span>
+    <h2>Por que essa você não vai largar no <s>dia 10</s>.</h2>
+  </div>
+
+  <article class="motivo">
+    <div>
+      <span class="motivo-n">01</span>
+      <h3>Você não precisa saber mexer em planilha.</h3>
+      <p>Nada de fórmula, nada de coluna pra montar. Você <b>escolhe a categoria num menu, digita o valor</b> e pronto. Leva menos tempo que mandar um áudio.</p>
+    </div>
+    <figure class="visual">
+      <div class="folha"><img src="assets/nova/categorias.webp" width="640" height="299" loading="lazy"
+        alt="Tela real da planilha: lista de gastos com o menu de categorias aberto (Academia, Alimentação, Saúde, Uber, Mercado, Parcela)"></div>
+      <figcaption class="nota">↑ é só escolher na lista</figcaption>
+    </figure>
+  </article>
+
+  <article class="motivo">
+    <div>
+      <span class="motivo-n">02</span>
+      <h3>Um número só manda em tudo.</h3>
+      <p>Cada conta e cada gasto que você lança <b>sai na hora do "Restante para gastar"</b>. Antes de comprar qualquer coisa, olha ele. Ele responde se dá ou não dá.</p>
+    </div>
+    <figure class="visual">
+      <div class="queda" aria-label="Exemplo do Restante para gastar caindo ao longo do mês">
+        <div class="queda-item"><span>Salário lançado</span><strong>R$ 3.200</strong></div>
+        <div class="queda-seta" aria-hidden="true">↓ pagou as contas fixas</div>
+        <div class="queda-item"><span>Depois das contas</span><strong>R$ 1.340</strong></div>
+        <div class="queda-seta" aria-hidden="true">↓ mercado, farmácia e a reserva</div>
+        <div class="queda-item fim"><span>O que ainda dá pra gastar</span><strong>R$ 660</strong></div>
+      </div>
+    </figure>
+  </article>
+
+  <article class="motivo">
+    <div>
+      <span class="motivo-n">03</span>
+      <h3>O cartão de crédito não te engana mais.</h3>
+      <p>O que foi no crédito fica separado do seu saldo, e a planilha <b>te avisa o que vai cair na próxima fatura</b>. Sem aquela surpresa no mês seguinte.</p>
+    </div>
+    <figure class="visual">
+      <div class="folha"><img src="assets/nova/credito.webp" width="278" height="128" loading="lazy"
+        alt="Tela real da planilha: Alerta Crédito avisando que o valor não foi descontado do saldo atual"></div>
+      <figcaption class="nota">↑ ela mesma te avisa</figcaption>
+    </figure>
+  </article>
+</section>
+
+<!-- ====================== O PAINEL INTEIRO ====================== -->
+<section class="painel">
+  <div class="painel-in">
+    <div class="painel-cab">
+      <span class="rotulo">sem abrir mil abas, sem fazer conta</span>
+      <h2>Seu mês inteiro em uma tela.</h2>
+      <p>Você lança, a planilha organiza. Tudo que importa aparece junto, no mesmo lugar.</p>
+    </div>
+
+    <div class="painel-rolo">
+      <div class="painel-tela">
+        <img src="assets/nova/painel.webp" width="1420" height="630" loading="lazy"
+             alt="Tela real da planilha completa: totais do mês, restante para gastar, fluxo de contas, alocação por categoria, contas e reserva de emergência">
+        <span class="pino" style="left:27.8%;top:6.3%" aria-hidden="true">1</span>
+        <span class="pino" style="left:25.6%;top:41.6%" aria-hidden="true">2</span>
+        <span class="pino" style="left:62%;top:39.7%" aria-hidden="true">3</span>
+        <span class="pino" style="left:62%;top:85.7%" aria-hidden="true">4</span>
+        <span class="pino" style="left:88%;top:39.7%" aria-hidden="true">5</span>
+        <span class="pino" style="left:10.6%;top:33.3%" aria-hidden="true">6</span>
+      </div>
+    </div>
+    <p class="arraste" aria-hidden="true">arraste pro lado pra ver tudo →</p>
+
+    <ol class="legenda-painel">
+      <li><span><b>Quanto entrou e quanto saiu</b>e a comparação com o mês anterior.</span></li>
+      <li><span><b>Quanto ainda dá pra gastar</b>atualizado a cada lançamento.</span></li>
+      <li><span><b>Suas contas: o planejado × o que veio</b>pra ver qual conta sempre passa do esperado.</span></li>
+      <li><span><b>O que já foi pago</b>é só marcar a caixinha.</span></li>
+      <li><span><b>Para onde foi cada real</b>separado por categoria.</span></li>
+      <li><span><b>Quanto falta pra sua reserva e suas metas</b>calculado sozinho.</span></li>
+    </ol>
+
+    <div class="meses" aria-label="Uma aba para cada mês do ano"><span>Janeiro</span><span>Fevereiro</span><span>Março</span><span>Abril</span><span>Maio</span><span>Junho</span><span>Julho</span><span>Agosto</span><span>Setembro</span><span>Outubro</span><span>Novembro</span><span>Dezembro</span><em>↑ uma aba pra cada mês, já prontas</em></div>
+  </div>
+</section>
+
+<!-- ====================== DEPOIMENTOS ======================
+     Mensagens reais de clientes da planilha (Instagram), com o texto original.
+     Só o primeiro nome, sem foto nem @, para preservar a privacidade. -->
+<section class="provas">
+  <div class="provas-cab">
+    <span class="rotulo">não é a gente que tá dizendo</span>
+    <h2>O que quem comprou mandou pra gente.</h2>
+    <p>Mensagens reais que chegaram no nosso Instagram. Mostramos só o primeiro nome, pra preservar quem mandou.</p>
+  </div>
+  <div class="dms">
+      <figure class="dm">
+        <div class="dm-topo"><span class="dm-av" aria-hidden="true"><span>K</span></span><span class="dm-quem"><b>Kaique</b><small>comprou a planilha · Direct do Instagram</small></span></div>
+        <blockquote><span class="bolha">Comprei a planilha esses dias atrás e ela é muito boa.</span><span class="bolha">Estou conseguindo ter mais noção de quanto dinheiro eu posso gastar e saber quanto eu gastei durante o mês.</span><span class="bolha">Tamo junto!! 👏🚀</span></blockquote>
+      </figure>
+      <figure class="dm">
+        <div class="dm-topo"><span class="dm-av" aria-hidden="true"><span>T</span></span><span class="dm-quem"><b>Tiago</b><small>comprou a planilha · Direct do Instagram</small></span></div>
+        <blockquote><span class="bolha">Eu assisti mais vídeos e já tô entendendo melhor.</span><span class="bolha">Melhor coisa que eu fiz foi ter comprado, viu kkkk</span><span class="bolha">Agora eu vou ter mais controle do meu dinheiro.</span></blockquote>
+      </figure>
+      <figure class="dm">
+        <div class="dm-topo"><span class="dm-av" aria-hidden="true"><span>L</span></span><span class="dm-quem"><b>Lucas</b><small>comprou a planilha · Direct do Instagram</small></span></div>
+        <blockquote><span class="bolha">Comprei sua planilha, achei ela muito maneira, era exatamente o que eu tava procurando pra me organizar.</span><span class="bolha">Parabéns mesmo pelo trabalho.</span><span class="bolha">Agora é voar alto e gastar com consciência e controle.</span></blockquote>
+      </figure>
+      <figure class="dm">
+        <div class="dm-topo"><span class="dm-av" aria-hidden="true"><span>P</span></span><span class="dm-quem"><b>Phillip</b><small>comprou a planilha · Direct do Instagram</small></span></div>
+        <blockquote><span class="bolha">Sua planilha é excelente.</span><span class="bolha">Parabéns, irmão!</span></blockquote>
+      </figure>
+      <figure class="dm">
+        <div class="dm-topo"><span class="dm-av" aria-hidden="true"><span>T</span></span><span class="dm-quem"><b>Thayná</b><small>comprou a planilha · Direct do Instagram</small></span></div>
+        <blockquote><span class="bolha">Parabéns, planilha muuuuito bem feita. ❤️</span></blockquote>
+      </figure>
+      <figure class="dm">
+        <div class="dm-topo"><span class="dm-av" aria-hidden="true"><span>V</span></span><span class="dm-quem"><b>Vitorio</b><small>comprou a planilha · Direct do Instagram</small></span></div>
+        <blockquote><span class="bolha">Deu certo. Valeu, mano!</span><span class="bolha">Sua planilha é muito boa.</span></blockquote>
+      </figure>
+  </div>
+  <p class="provas-nota" aria-hidden="true">arraste pro lado →</p>
+</section>
+
+<!-- ====================== OFERTA + GARANTIA ====================== -->
+<section class="oferta" id="ofertas">
+  <div class="oferta-in">
+    <div class="oferta-txt">
+      <span class="rotulo">a conta é simples</span>
+      <h2>Tudo que você leva por R$17.</h2>
+      <p>Uma vez só, sem mensalidade. Menos que um lanche no delivery, pra saber pra onde vai o seu dinheiro o ano inteiro.</p>
+      <div class="garantia">
+        <svg class="selo" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs>
+        <circle cx="50" cy="50" r="48" fill="#ffd84d"/><circle cx="50" cy="50" r="29" fill="none" stroke="#15201d" stroke-width="1.2" stroke-dasharray="2 3"/>
+        <text font-family="Inter, sans-serif" font-size="9.4" font-weight="800" letter-spacing="2.2" fill="#15201d"><textPath href="#circ">GARANTIA INCONDICIONAL • 7 DIAS • </textPath></text>
+        <text x="50" y="57" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="22" font-weight="800" fill="#15201d">7</text></svg>
+        <div>
+          <h3>Use por 7 dias. O risco é nosso.</h3>
+          <p>Lance seus gastos e veja o número. Se não te ajudar a enxergar seu dinheiro, devolvemos os R$17. Sem perguntas.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cartao">
+      <span class="cartao-nome">Planilha de Organização Financeira</span>
+      <ul class="itens">
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A planilha completa, com os 12 meses<small>Pronta no Google Planilhas, no celular ou no computador</small></span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tutorial em vídeo de 3 minutos<small>Pra começar a usar hoje mesmo</small></span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Suporte por WhatsApp e e-mail<small>Se travar em algo, a gente te ajuda</small></span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Acesso pra sempre<small>Sem mensalidade, sem renovação</small></span></li>
+      </ul>
+      <div class="preco-bloco">
+        <span class="preco-grande"><sup>R$</sup>17</span>
+        <span class="preco-lado"><b>pagamento único</b>Pix ou cartão</span>
+      </div>
+      <button class="botao" type="button" data-offer="essencial" data-cta="oferta-novo">Quero minha planilha<span class="preco">R$17</span></button>
+      <p class="pagto">Acesso liberado na hora, assim que o pagamento é confirmado.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== FECHAMENTO (sazonal: revisar depois de jan/2027) ====================== -->
+<section class="fecho" id="fecho">
+  <span class="rotulo">antes que ele chegue</span>
+  <h2>Janeiro é o mês mais pesado do ano.</h2>
+  <div class="contas-jan" aria-hidden="true"><span>IPVA</span><span>IPTU</span><span>material escolar</span><span>a fatura das festas</span></div>
+  <p>Quem entra nele sabendo quanto tem passa por ele diferente. Comece agora, com o mês que você está vivendo.</p>
+  <div class="cta">
+    <button class="botao" type="button" data-offer="essencial" data-cta="final-novo">Começar 2027 no controle<span class="preco">R$17</span></button>
+    <div class="garantias"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>7 dias para testar ou seu dinheiro de volta</span></div>
+  </div>
+</section>
+
+<!-- ====================== DÚVIDAS ====================== -->
+<section class="duvidas">
+  <h2>Dúvidas</h2>
+  <details><summary>Funciona no celular?</summary><p>Sim. Ela roda no Google Planilhas: você abre pelo app no celular ou pelo navegador no computador, e é a mesma planilha nos dois.</p></details>
+  <details><summary>Preciso saber mexer em planilha?</summary><p>Não. Você digita os valores e escolhe as opções nos menus. Todas as contas e os gráficos já vêm prontos, e o tutorial em vídeo mostra o passo a passo.</p></details>
+  <details><summary>É assinatura ou mensalidade?</summary><p>Não. É R$17 uma vez só, e a planilha é sua pra sempre.</p></details>
+  <details><summary>Como recebo depois de pagar?</summary><p>O acesso é liberado assim que o pagamento é confirmado. No Pix, isso leva poucos segundos.</p></details>
+  <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia incondicional. Não gostou por qualquer motivo, é só pedir o reembolso, sem precisar explicar.</p></details>
+</section>
+
+<footer class="rodape">
+  Dúvidas antes de comprar? Escreva para <a href="mailto:suporteplanilhass@gmail.com">suporteplanilhass@gmail.com</a>.
+</footer>
+
+<div class="barra" id="barra" aria-hidden="true">
+  <span class="barra-txt"><b>R$17 · pagamento único</b>7 dias de garantia</span>
+  <button type="button" data-offer="essencial" data-cta="barra-novo" tabindex="-1">Quero a planilha</button>
+</div>
+<script>
+  (function () {
+    var c = document.getElementById('cupom'), out = document.getElementById('cupomTotal');
+    if (!c) return;
+    var itens = c.querySelectorAll('li'), alvo = 1109.70;
+    function brl(v) { return 'R$ ' + v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+    function rodar() {
+      itens.forEach(function (li, i) { li.style.transitionDelay = (i * 0.16) + 's'; });
+      c.classList.add('vivo');
+      var t0 = null, dur = itens.length * 160 + 400;
+      requestAnimationFrame(function passo(t) {
+        if (!t0) t0 = t;
+        var k = Math.min(1, (t - t0) / dur);
+        out.textContent = brl(alvo * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(passo); else setTimeout(function () { c.classList.add('carimbado'); }, 250);
+      });
+    }
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { c.classList.add('vivo', 'carimbado'); out.textContent = brl(alvo); return; }
+    var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); rodar(); } }, { threshold: 0.35 });
+    io.observe(c);
+  })();
+</script>
+<script src="funnel.js"></script>
+<script>
+  (function () {
+    Funnel.trackEvent('funnel_view');
+    document.querySelectorAll('[data-offer]').forEach(function (b) {
+      b.addEventListener('click', function () { Funnel.goToCheckout(b.dataset.offer, { cta_position: b.dataset.cta }); });
+    });
+    if (!('IntersectionObserver' in window)) return;
+    /* offer_view: uma vez, quando a oferta aparece */
+    var oferta = document.getElementById('ofertas');
+    var io = new IntersectionObserver(function (e) {
+      if (e[0].isIntersecting) { io.disconnect(); Funnel.trackEvent('offer_view'); }
+    }, { threshold: 0.3 });
+    io.observe(oferta);
+    /* barra de compra: aparece depois do topo, some na oferta e no fechamento */
+    var barra = document.getElementById('barra'), visiveis = new Set(), passouTopo = false;
+    function atualizar() { barra.classList.toggle('on', passouTopo && visiveis.size === 0); }
+    new IntersectionObserver(function (e) { passouTopo = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; atualizar(); })
+      .observe(document.querySelector('.hero .cta'));
+    var esconder = new IntersectionObserver(function (es) {
+      es.forEach(function (x) { x.isIntersecting ? visiveis.add(x.target) : visiveis.delete(x.target); }); atualizar();
+    });
+    ['#ofertas .cartao', '#fecho .cta'].forEach(function (q) { esconder.observe(document.querySelector(q)); });
+  })();
+</script>
+</body>
+</html>

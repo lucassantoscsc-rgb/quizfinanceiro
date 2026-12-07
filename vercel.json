@@ -23,11 +23,6 @@
       "permanent": false
     },
     {
-      "source": "/",
-      "destination": "/vendas-nova.html",
-      "permanent": false
-    },
-    {
       "source": "/app",
       "destination": "/vendas.html",
       "permanent": false

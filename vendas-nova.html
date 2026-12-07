@@ -291,6 +291,20 @@ h1 .grifo::after { content: ''; position: absolute; left: -.08em; right: -.08em;
 .barra button { appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 800; background: var(--marca); color: var(--tinta); padding: 13px 18px; border-radius: 11px; white-space: nowrap; }
 @media (min-width: 900px) { .barra { display: none; } .rodape { padding-bottom: 40px; } }
 @media (prefers-reduced-motion: reduce) { .selo { animation: none; } }
+
+/* ---------- topo com o painel ---------- */
+.hero { display: block; }
+.hero-txt { max-width: 760px; }
+.hero-painel { margin-top: 26px; }
+.hero > .cta { margin-top: 22px; }
+.hero-legenda { margin-top: 44px; padding-top: 30px; border-top: 1.5px solid rgba(21,32,29,.12); }
+.hero-legenda .legenda-painel { margin-top: 0; }
+.arraste-pc { display: none; font-family: 'Kalam', cursive; font-weight: 700; font-size: 1rem; color: var(--verde-esc); margin-top: 4px; }
+@media (min-width: 900px) {
+  .hero { padding-top: 40px; padding-bottom: 80px; }
+  .hero-painel { margin-top: 34px; }
+  .arraste-pc { display: block; }
+}
 </style>
 <!-- ===================== TRACKING SNIPPETS ===================== -->
 <!-- Meta Pixel (base + PageView). Os eventos do funil ficam em funnel.js -->
@@ -323,10 +337,28 @@ fbq('track', 'PageView');
 </header>
 
 <section class="hero">
-  <div>
+  <div class="hero-txt">
     <p class="sobre">Para quem recebe o salário e, no dia 15, já não sabe quanto ainda pode gastar.</p>
     <h1>Um número que te diz, todo dia, <span class="grifo">quanto ainda</span> <span class="grifo">dá pra gastar.</span></h1>
     <p class="lead">Você lança suas contas e gastos em segundos. <b>A planilha desconta tudo na hora</b> e mostra o que realmente sobra até o fim do mês.</p>
+  </div>
+
+  <div class="hero-painel">
+    <div class="painel-rolo">
+      <div class="painel-tela">
+        <img src="assets/nova/painel.webp" width="1420" height="630" fetchpriority="high"
+             alt="Tela real da planilha completa: totais do mês, restante para gastar, fluxo de contas, alocação por categoria, contas e reserva de emergência">
+        <span class="pino" style="left:27.8%;top:6.3%" aria-hidden="true">1</span>
+        <span class="pino" style="left:25.6%;top:41.6%" aria-hidden="true">2</span>
+        <span class="pino" style="left:62%;top:39.7%" aria-hidden="true">3</span>
+        <span class="pino" style="left:62%;top:85.7%" aria-hidden="true">4</span>
+        <span class="pino" style="left:88%;top:39.7%" aria-hidden="true">5</span>
+        <span class="pino" style="left:10.6%;top:33.3%" aria-hidden="true">6</span>
+      </div>
+    </div>
+    <p class="arraste" aria-hidden="true">↑ tela real da planilha · arraste pro lado pra ver tudo →</p>
+    <p class="arraste-pc" aria-hidden="true">↑ tela real da planilha, mês de janeiro</p>
+  </div>
 
     <div class="cta">
       <button class="botao" type="button" data-offer="essencial" data-cta="hero-novo">
@@ -338,20 +370,19 @@ fbq('track', 'PageView');
         <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>7 dias para testar ou seu dinheiro de volta</span>
       </div>
     </div>
-  </div>
 
-  <figure class="prova">
-    <div class="folha">
-      <span class="fita" aria-hidden="true"></span>
-      <img src="assets/nova/restante.webp" width="640" height="558"
-           alt="Tela real da planilha: Restante para gastar, R$ 660,00, com o gráfico de rosca do mês">
-    </div>
-    <figcaption class="nota nota-1">
-      <svg width="54" height="40" viewBox="0 0 54 40" fill="none" aria-hidden="true"><path d="M50 4C38 6 22 12 12 30" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M6 22l5 10 10-4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      esse número muda a <mark>cada gasto</mark>
-    </figcaption>
-    <p class="nota nota-2" aria-hidden="true">↑ tela real da planilha, mês de janeiro</p>
-  </figure>
+  <div class="hero-legenda">
+    <ol class="legenda-painel">
+      <li><span><b>Quanto entrou e quanto saiu</b>e a comparação com o mês anterior.</span></li>
+      <li><span><b>Quanto ainda dá pra gastar</b>atualizado a cada lançamento.</span></li>
+      <li><span><b>Suas contas: o planejado × o que veio</b>pra ver qual conta sempre passa do esperado.</span></li>
+      <li><span><b>O que já foi pago</b>é só marcar a caixinha.</span></li>
+      <li><span><b>Para onde foi cada real</b>separado por categoria.</span></li>
+      <li><span><b>Quanto falta pra sua reserva e suas metas</b>calculado sozinho.</span></li>
+    </ol>
+
+    <div class="meses" aria-label="Uma aba para cada mês do ano"><span>Janeiro</span><span>Fevereiro</span><span>Março</span><span>Abril</span><span>Maio</span><span>Junho</span><span>Julho</span><span>Agosto</span><span>Setembro</span><span>Outubro</span><span>Novembro</span><span>Dezembro</span><em>↑ uma aba pra cada mês, já prontas</em></div>
+  </div>
 </section>
 
 <!-- ====================== DOR ====================== -->
@@ -440,41 +471,6 @@ fbq('track', 'PageView');
   </article>
 </section>
 
-<!-- ====================== O PAINEL INTEIRO ====================== -->
-<section class="painel">
-  <div class="painel-in">
-    <div class="painel-cab">
-      <span class="rotulo">sem abrir mil abas, sem fazer conta</span>
-      <h2>Seu mês inteiro em uma tela.</h2>
-      <p>Você lança, a planilha organiza. Tudo que importa aparece junto, no mesmo lugar.</p>
-    </div>
-
-    <div class="painel-rolo">
-      <div class="painel-tela">
-        <img src="assets/nova/painel.webp" width="1420" height="630" loading="lazy"
-             alt="Tela real da planilha completa: totais do mês, restante para gastar, fluxo de contas, alocação por categoria, contas e reserva de emergência">
-        <span class="pino" style="left:27.8%;top:6.3%" aria-hidden="true">1</span>
-        <span class="pino" style="left:25.6%;top:41.6%" aria-hidden="true">2</span>
-        <span class="pino" style="left:62%;top:39.7%" aria-hidden="true">3</span>
-        <span class="pino" style="left:62%;top:85.7%" aria-hidden="true">4</span>
-        <span class="pino" style="left:88%;top:39.7%" aria-hidden="true">5</span>
-        <span class="pino" style="left:10.6%;top:33.3%" aria-hidden="true">6</span>
-      </div>
-    </div>
-    <p class="arraste" aria-hidden="true">arraste pro lado pra ver tudo →</p>
-
-    <ol class="legenda-painel">
-      <li><span><b>Quanto entrou e quanto saiu</b>e a comparação com o mês anterior.</span></li>
-      <li><span><b>Quanto ainda dá pra gastar</b>atualizado a cada lançamento.</span></li>
-      <li><span><b>Suas contas: o planejado × o que veio</b>pra ver qual conta sempre passa do esperado.</span></li>
-      <li><span><b>O que já foi pago</b>é só marcar a caixinha.</span></li>
-      <li><span><b>Para onde foi cada real</b>separado por categoria.</span></li>
-      <li><span><b>Quanto falta pra sua reserva e suas metas</b>calculado sozinho.</span></li>
-    </ol>
-
-    <div class="meses" aria-label="Uma aba para cada mês do ano"><span>Janeiro</span><span>Fevereiro</span><span>Março</span><span>Abril</span><span>Maio</span><span>Junho</span><span>Julho</span><span>Agosto</span><span>Setembro</span><span>Outubro</span><span>Novembro</span><span>Dezembro</span><em>↑ uma aba pra cada mês, já prontas</em></div>
-  </div>
-</section>
 
 <!-- ====================== DEPOIMENTOS ======================
      Mensagens reais de clientes da planilha (Instagram), com o texto original.

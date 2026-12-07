@@ -1451,3 +1451,11 @@ html.black .price-badge { background: linear-gradient(135deg, #f7d774, #d9a514);
 /* Primeiro botão de compra, dentro do cartão "Como a planilha ajuda" */
 .reco-card .cta-cedo { margin-top: 14px; }
 .reco-card .cta-cedo .btn { width: 100%; }
+
+/* ---- Página de vendas enxuta ---- */
+.sales-hero-video { margin: 22px auto 22px; }
+.simple-list { max-width: 560px; margin: 18px auto 0; }
+.simple-list li { font-size: 1.05rem; line-height: 1.45; }
+.garantia-mini { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(0,0,0,.08); text-align: left; }
+.garantia-mini img { flex-shrink: 0; }
+.garantia-mini p { margin: 0; font-size: .92rem; line-height: 1.4; }

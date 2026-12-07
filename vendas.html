@@ -39,217 +39,67 @@ fbq('track', 'PageView');
 
 <main class="sales">
 
-  <!-- ====================== HERO ====================== -->
+  <!-- ====================== HERO: promessa + vídeo + compra ====================== -->
   <section class="sales-hero">
     <div class="sales-inner">
       <span class="sales-eyebrow">Planilha de Organização Financeira</span>
       <h1 class="sales-h1">Saiba exatamente <span class="hl">quanto entra, quanto sai e quanto sobra</span> todo mês.</h1>
-      <p class="sales-lead">Planilha pronta no Google Planilhas. Você faz sua cópia, preenche o mês e vê tudo em um painel só.</p>
+      <p class="sales-lead">Planilha pronta no Google Planilhas. Você só preenche e ela faz as contas.</p>
 
-      <a class="btn btn-gold btn-large btn-pulse-gold sales-cta" href="#ofertas">
-        Quero minha planilha
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-      <p class="sales-note">R$17, pagamento único. Garantia incondicional de 7 dias.</p>
-
-      <div class="sales-hero-media">
-        <img src="assets/video/tutorial-poster.jpg" alt="Painel da planilha com os totais do mês, o restante para gastar e os gráficos de contas e categorias" width="900" height="434" fetchpriority="high">
-      </div>
-    </div>
-  </section>
-
-  <!-- ====================== NÚMEROS DO PRODUTO ======================
-       Letreiro contínuo. A lista é repetida uma vez (a cópia fica
-       oculta para leitores de tela) para o laço não ter emenda. -->
-  <section class="stats-band" aria-label="Resumo do produto">
-    <div class="ticker">
-      <ul class="ticker-track">
-        <li><strong>12</strong> meses, um por aba</li>
-        <li><strong>3 min</strong> de tutorial em vídeo</li>
-        <li><strong>7 dias</strong> de garantia</li>
-        <li><strong>R$17</strong> pagamento único</li>
-        <li><strong>Vitalício</strong> sem mensalidade</li>
-        <li><strong>Pix</strong> ou cartão de crédito</li>
-        <li><strong>Celular</strong> ou computador</li>
-
-        <li aria-hidden="true"><strong>12</strong> meses, um por aba</li>
-        <li aria-hidden="true"><strong>3 min</strong> de tutorial em vídeo</li>
-        <li aria-hidden="true"><strong>7 dias</strong> de garantia</li>
-        <li aria-hidden="true"><strong>R$17</strong> pagamento único</li>
-        <li aria-hidden="true"><strong>Vitalício</strong> sem mensalidade</li>
-        <li aria-hidden="true"><strong>Pix</strong> ou cartão de crédito</li>
-        <li aria-hidden="true"><strong>Celular</strong> ou computador</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ====================== PROBLEMA ====================== -->
-  <section class="sales-section">
-    <div class="sales-inner">
-      <span class="section-tag">O problema</span>
-      <h2 class="sales-h2">Se você se reconhece aqui, foi pra isso que ela existe</h2>
-      <ul class="pain-list">
-        <li>Você não acompanha o que entra e o que sai, ou até tenta, mas se perde no meio do mês.</li>
-        <li>O mês fecha e você não consegue explicar direito para onde o dinheiro foi.</li>
-        <li>Já tentou aplicativo ou planilha antes e não manteve por muito tempo.</li>
-        <li>Sobra um pouco, mas sem destino definido, e no fim some.</li>
-        <li>As contas de janeiro chegam todo ano e sempre pegam de surpresa.</li>
-      </ul>
-      <p class="sales-text">Organizar não faz o dinheiro aumentar. O que muda é você parar de decidir no escuro: com os números na frente, dá pra ver o que cortar, o que priorizar e quanto realmente sobra.</p>
-    </div>
-  </section>
-
-  <!-- ====================== DEMONSTRAÇÃO ====================== -->
-  <section class="sales-section sales-section--alt">
-    <div class="sales-inner">
-      <span class="section-tag">Demonstração</span>
-      <h2 class="sales-h2">Veja a planilha por dentro</h2>
-      <p class="sales-text sales-text--center">Este é o tutorial que acompanha a compra. São os mesmos 3 minutos que você recebe depois de pagar.</p>
-      <figure class="demo-video">
+      <figure class="demo-video sales-hero-video">
         <video controls playsinline preload="metadata" poster="assets/video/tutorial-poster.jpg" width="900" height="434">
           <source src="assets/video/tutorial-planilha.mp4" type="video/mp4">
         </video>
       </figure>
+
+      <button class="btn btn-gold btn-large btn-pulse-gold sales-cta" type="button" data-offer="essencial" data-cta="hero">
+        Quero minha planilha por R$17
+      </button>
+      <p class="sales-note">Pagamento único · Acesso na hora · Garantia de 7 dias</p>
     </div>
   </section>
 
-  <!-- ====================== BENEFÍCIOS ====================== -->
+  <!-- ====================== O QUE ELA MOSTRA ====================== -->
   <section class="sales-section">
     <div class="sales-inner">
-      <span class="section-tag">Na prática</span>
-      <h2 class="sales-h2">O que você passa a enxergar</h2>
-      <p class="sales-text sales-text--center">Tudo abaixo já vem montado. Você só preenche o mês.</p>
-
-      <div class="benefit-grid">
-
-        <article class="benefit">
-          <span class="benefit-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V10M10 19V5M16 19v-6M22 19H2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-          <h3>O resultado do mês sem fazer conta</h3>
-          <p>Total que entrou, total que saiu e a comparação com o mês anterior, calculados sozinhos conforme você lança.</p>
-        </article>
-
-        <article class="benefit">
-          <span class="benefit-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="2"/></svg>
-          </span>
-          <h3>Quanto ainda dá pra gastar</h3>
-          <p>Um número grande no centro do painel mostra o que sobrou depois de tudo que já saiu. Dá pra decidir uma compra olhando pra ele.</p>
-        </article>
-
-        <article class="benefit">
-          <span class="benefit-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          </span>
-          <h3>Qual categoria está comendo seu dinheiro</h3>
-          <p>Cada gasto entra com categoria, forma de pagamento e a marcação de essencial. O gráfico mostra onde o dinheiro foi parar.</p>
-        </article>
-
-        <article class="benefit">
-          <span class="benefit-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6h18M3 12h12M3 18h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          </span>
-          <h3>Qual conta sempre vem acima do esperado</h3>
-          <p>Você registra o que planejou gastar e o que realmente veio. A diferença aparece no gráfico, conta por conta.</p>
-        </article>
-
-        <article class="benefit">
-          <span class="benefit-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 21V4a1 1 0 011-1h9l-1.5 3L15 9H6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-          <h3>Quanto falta pra sua meta</h3>
-          <p>Reserva de emergência e outras metas calculam sozinhas quanto você já juntou, quanto separou no mês e quanto ainda falta.</p>
-        </article>
-
-        <article class="benefit">
-          <span class="benefit-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5" stroke="currentColor" stroke-width="2"/><path d="M2.5 10h19" stroke="currentColor" stroke-width="2"/></svg>
-          </span>
-          <h3>O que ainda vai chegar na fatura</h3>
-          <p>A planilha separa o que já saiu do seu saldo do que foi no crédito e ainda vai cair no mês seguinte, com um alerta na tela.</p>
-        </article>
-
-      </div>
+      <h2 class="sales-h2">O que você vê na planilha</h2>
+      <ul class="price-list simple-list">
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13L9.5 17.5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> <span><b>Quanto ainda dá pra gastar</b> no mês, atualizado a cada lançamento</span></li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13L9.5 17.5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> <span><b>Para onde o dinheiro foi</b>, separado por categoria</span></li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13L9.5 17.5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> <span><b>Contas do mês</b>, com o que já foi pago</span></li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13L9.5 17.5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> <span><b>Reserva e metas</b>, com quanto falta para chegar lá</span></li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13L9.5 17.5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> <span><b>12 meses</b> prontos, no celular ou no computador</span></li>
+      </ul>
     </div>
   </section>
 
   <!-- ====================== DEPOIMENTOS ======================
        Mensagens reais de clientes da planilha (Instagram). Só o primeiro nome,
        sem foto nem @, para preservar a privacidade de quem mandou. -->
-  <section class="sales-section" id="depoimentos">
+  <section class="sales-section sales-section--alt" id="depoimentos">
     <div class="sales-inner">
-      <span class="section-tag">Quem já comprou</span>
-      <h2 class="sales-h2">Mensagens reais de clientes</h2>
-      <p class="sales-text sales-text--center">O que clientes da planilha mandaram para a gente.</p>
+      <h2 class="sales-h2">Quem comprou, aprovou</h2>
       <div class="deps">
         <figure class="dep">
           <blockquote>“Comprei a planilha esses dias atrás e ela é muito boa. Estou conseguindo ter mais noção de quanto dinheiro eu posso gastar e saber quanto eu gastei durante o mês. Tamo junto!! 👏🚀”</blockquote>
           <figcaption><span class="dep-av" aria-hidden="true">K</span><span><b>Kaique</b><small>Comprou a planilha · mensagem no Instagram</small></span></figcaption>
         </figure>
         <figure class="dep">
-          <blockquote>“Eu assisti mais vídeos e já tô entendendo melhor. Melhor coisa que eu fiz foi ter comprado, viu kkkk. Agora eu vou ter mais controle do meu dinheiro.”</blockquote>
+          <blockquote>“Melhor coisa que eu fiz foi ter comprado, viu kkkk. Agora eu vou ter mais controle do meu dinheiro.”</blockquote>
           <figcaption><span class="dep-av" aria-hidden="true">T</span><span><b>Tiago</b><small>Comprou a planilha · mensagem no Instagram</small></span></figcaption>
         </figure>
         <figure class="dep">
-          <blockquote>“Comprei sua planilha, achei ela muito maneira, era exatamente o que eu tava procurando pra me organizar. Parabéns mesmo pelo trabalho. Agora é voar alto e gastar com consciência e controle.”</blockquote>
+          <blockquote>“Era exatamente o que eu tava procurando pra me organizar. Parabéns mesmo pelo trabalho.”</blockquote>
           <figcaption><span class="dep-av" aria-hidden="true">L</span><span><b>Lucas</b><small>Comprou a planilha · mensagem no Instagram</small></span></figcaption>
         </figure>
-        <figure class="dep">
-          <blockquote>“Sua planilha é excelente. Parabéns, irmão!”</blockquote>
-          <figcaption><span class="dep-av" aria-hidden="true">P</span><span><b>Phillip</b><small>Comprou a planilha · mensagem no Instagram</small></span></figcaption>
-        </figure>
-        <figure class="dep">
-          <blockquote>“Parabéns, planilha muuuuito bem feita. ❤️”</blockquote>
-          <figcaption><span class="dep-av" aria-hidden="true">T</span><span><b>Thayná</b><small>Comprou a planilha · mensagem no Instagram</small></span></figcaption>
-        </figure>
-        <figure class="dep">
-          <blockquote>“Deu certo. Valeu, mano! Sua planilha é muito boa.”</blockquote>
-          <figcaption><span class="dep-av" aria-hidden="true">V</span><span><b>Vitorio</b><small>Comprou a planilha · mensagem no Instagram</small></span></figcaption>
-        </figure>
-        <figure class="dep">
-          <blockquote>“Valeu, adquiri essa do financeiro, muito boa. Parabéns.”</blockquote>
-          <figcaption><span class="dep-av" aria-hidden="true">C</span><span><b>Cliente</b><small>Comprou a planilha · mensagem no Instagram</small></span></figcaption>
-        </figure>
       </div>
     </div>
   </section>
 
-  <!-- ====================== GARANTIA ====================== -->
-  <section class="sales-section sales-section--amber">
-    <div class="sales-inner">
-      <div class="guarantee-block">
-        <img class="guarantee-seal" src="assets/selo-garantia.png" alt="Selo de garantia de 7 dias" width="260" height="260" loading="lazy">
-        <div class="guarantee-body">
-          <h2>Garantia incondicional de 7 dias</h2>
-          <p>Compre, faça sua cópia e preencha um mês inteiro se quiser. Se em 7 dias você achar que não valeu, peça o reembolso e devolvemos o valor pago.</p>
-          <p class="guarantee-strong">Não precisa justificar. Não gostou por qualquer motivo, é só pedir.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ====================== CONTEXTO SAZONAL ======================
-       Copy sazonal (fim de 2026 / virada para 2027): remover ou
-       atualizar depois de janeiro/2027. -->
-  <section class="sales-section">
-    <div class="sales-inner">
-      <div class="season-card">
-        <span class="season-tag">📅 Os próximos meses são os que mais mexem no orçamento</span>
-        <p>Entre o 13º, os gastos de fim de ano e as contas que chegam em janeiro, como IPTU, IPVA e material escolar, os próximos meses concentram as maiores variações do ano. Quem entra neles com as contas mapeadas sente menos o impacto.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ====================== OFERTAS ====================== -->
+  <!-- ====================== OFERTA + GARANTIA ====================== -->
   <section class="sales-section sales-section--dark" id="ofertas">
     <div class="sales-inner">
-      <span class="section-tag section-tag--light">Preço</span>
-      <h2 class="sales-h2">Comece a organizar hoje</h2>
-      <p class="sales-text sales-text--center">Pagamento único, acesso vitalício e garantia de 7 dias.</p>
-
       <div class="pricing pricing--single">
-
         <!-- Oferta única: planilha. O link do checkout fica em funnel.js (OFFERS.essencial). -->
         <article class="price-card price-card--featured">
           <header class="price-head">
@@ -258,66 +108,43 @@ fbq('track', 'PageView');
               <span class="price-value">R$17</span>
               <span class="price-meta">pagamento único</span>
             </div>
-            <p class="price-desc">Pronta no Google Planilhas. Você faz sua cópia e usa no computador ou no celular.</p>
           </header>
           <ul class="price-list">
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13L9.5 17.5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Planilha de Organização Financeira</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13L9.5 17.5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Tutorial em vídeo de como usar</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13L9.5 17.5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Planilha completa, 12 meses</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13L9.5 17.5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Tutorial em vídeo</li>
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13L9.5 17.5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Suporte por e-mail e WhatsApp</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13L9.5 17.5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Garantia incondicional de 7 dias</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13L9.5 17.5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Sem mensalidade</li>
           </ul>
           <button class="btn btn-primary btn-large btn-pulse" type="button" data-offer="essencial" data-cta="card-essencial">
             Quero minha planilha por R$17
           </button>
+          <div class="garantia-mini">
+            <img src="assets/selo-garantia.png" alt="" width="56" height="56" loading="lazy">
+            <p><b>Garantia de 7 dias.</b> Não gostou, devolvemos seu dinheiro, sem perguntas.</p>
+          </div>
         </article>
-
       </div>
-
-      <p class="sales-note sales-note--center">Acesso imediato após a confirmação do pagamento. Pix ou cartão de crédito.</p>
+      <p class="sales-note sales-note--center">Acesso na hora após o pagamento. Pix ou cartão.</p>
     </div>
   </section>
 
   <!-- ====================== FAQ ====================== -->
-  <section class="sales-section sales-section--alt">
+  <section class="sales-section">
     <div class="sales-inner">
-      <span class="section-tag">Dúvidas</span>
-      <h2 class="sales-h2">Perguntas frequentes</h2>
+      <h2 class="sales-h2">Dúvidas</h2>
       <div class="faq">
         <details class="faq-item">
           <summary>Funciona no celular?</summary>
-          <p>Sim. Como é feita no Google Planilhas, você abre pelo app do Google Planilhas no celular ou pelo navegador no computador.</p>
+          <p>Sim. Ela roda no Google Planilhas: abre pelo app no celular ou pelo navegador no computador.</p>
         </details>
         <details class="faq-item">
           <summary>Preciso saber mexer em planilha?</summary>
-          <p>Não. Você digita os valores nas tabelas e escolhe categoria e forma de pagamento em menus que já vêm prontos. Os cálculos e gráficos já estão montados, e o tutorial em vídeo mostra o passo a passo.</p>
-        </details>
-        <details class="faq-item">
-          <summary>É assinatura ou mensalidade?</summary>
-          <p>Não. É pagamento único e o acesso é vitalício. Sem mensalidade.</p>
+          <p>Não. Você digita os valores e escolhe as opções nos menus. As contas e os gráficos já vêm prontos, e o tutorial mostra o passo a passo.</p>
         </details>
         <details class="faq-item">
           <summary>Como recebo depois de pagar?</summary>
-          <p>O acesso é liberado pela plataforma assim que o pagamento é confirmado.</p>
+          <p>O acesso é liberado assim que o pagamento é confirmado.</p>
         </details>
-        <details class="faq-item">
-          <summary>E se eu não gostar?</summary>
-          <p>Você tem 7 dias de garantia incondicional. Não gostou por qualquer motivo, é só pedir o reembolso, sem precisar justificar.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- ====================== CTA FINAL ====================== -->
-  <section class="sales-section sales-final">
-    <div class="sales-inner">
-      <h2 class="sales-h2">Comece pelo mês que você está vivendo agora</h2>
-      <p class="sales-text sales-text--center">Não precisa esperar o mês virar. Abra a planilha, lance o que já aconteceu e veja onde você está.</p>
-      <div class="final-cta-wrap">
-        <a class="btn btn-primary btn-large btn-pulse" href="#ofertas">
-          Quero minha planilha
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <span class="final-cta-note">R$17, pagamento único. Garantia incondicional de 7 dias.</span>
       </div>
     </div>
   </section>

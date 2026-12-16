@@ -93,6 +93,12 @@ window.Funnel = (function () {
     return url + (url.indexOf('?') > -1 ? '&' : '?') + qs;
   }
 
+  /* Rastreador próprio (tracker.js) carregado nesta página? Ele mesmo dispara o
+     InitiateCheckout (navegador + servidor), então aqui não se repete. */
+  function hasTracker() {
+    return !!window.__stlLoaded && typeof window.trk === 'function';
+  }
+
   function trackEvent(eventName, payload) {
     var data = Object.assign({ funnel_variant: FUNNEL_VARIANT }, payload || {});
 
@@ -103,6 +109,7 @@ window.Funnel = (function () {
 
     if (typeof window.fbq === 'function') {
       if (eventName === 'checkout_click') {
+        if (hasTracker()) return;
         var offer = getOffer(data.offer);
         // Saída para o checkout (não é compra). Um disparo por clique.
         window.fbq('track', 'InitiateCheckout', {
@@ -122,7 +129,8 @@ window.Funnel = (function () {
     var url = buildCheckoutUrl(key);
     if (!url) return false;
     trackEvent('checkout_click', Object.assign({ offer: key }, payload || {}));
-    window.location.href = url;
+    if (hasTracker()) window.trk('checkout', url); // registra e navega
+    else window.location.href = url;
     return true;
   }
 

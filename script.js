@@ -365,21 +365,15 @@
         '<li class="action-item">' +
           '<span class="action-num">' + (i + 1) + '</span>' +
           '<div><strong class="action-titulo">' + r.titulos[i] + '</strong>' +
-          '<p>' + texto + '</p></div>' +
+          '</div>' +
         '</li>'
       );
     }).join('');
 
     var proj = r.projecao;
     var projHTML =
-      '<div class="result-card proj-card">' +
-        '<span class="reco-tag">📈 Sua projeção de 12 meses</span>' +
-        '<p class="proj-frase">' + (r.mesApertado ? 'Abrindo uma folga de ' : 'Guardando ') + '<strong>' + reais(proj.mensal) + ' por mês</strong>' +
-          (proj.pct ? ' (cerca de ' + proj.pct + '% da sua renda)' : '') + ', em 1 ano você teria:</p>' +
-        '<strong class="proj-valor">' + reais(proj.anual) + '</strong>' +
-        '<div class="proj-barras" aria-hidden="true">' + barrasProjecao() + '</div>' +
-        '<p class="proj-nota">' + (proj.pct ? 'Simulação simples a partir da faixa de renda que você indicou, sem juros nem rendimentos.' : 'Exemplo com R$100 por mês, já que você preferiu não informar a renda. Simulação simples, sem juros.') + '</p>' +
-      '</div>';
+      '<p class="perfil-proj">📈 ' + (r.mesApertado ? 'Abrindo uma folga de ' : 'Guardando ') + '<b>' + reais(proj.mensal) + ' por mês</b>, em 1 ano você teria <b>' + reais(proj.anual) + '</b>.' +
+        '<small>' + (proj.pct ? 'Simulação simples pela faixa de renda que você indicou, sem juros.' : 'Exemplo com R$100 por mês. Simulação simples, sem juros.') + '</small></p>';
 
     resultWrap.innerHTML =
       /* ---------- Resultado ---------- */
@@ -396,26 +390,17 @@
         '</div>' +
         '<p class="medidor-rotulo">Seu nível de controle hoje: <b>' + r.nivelRotulo + '</b></p>' +
         '<div class="perfil-passo"><span>🎯 Seu primeiro passo</span><b>' + r.passo.charAt(0).toUpperCase() + r.passo.slice(1) + '</b></div>' +
+        projHTML +
       '</div>' +
-
-      projHTML +
 
       '<div class="result-card">' +
         '<h2 class="actions-title">Seu plano em 3 ações</h2>' +
         '<ol class="actions-list">' + acoesHTML + '</ol>' +
-        '<span class="leak-chip">Ponto de atenção que você indicou: ' + r.atencao + '</span>' +
-        '<p class="actions-note">' + r.resumo + ' Isso é uma orientação inicial, não um diagnóstico definitivo, e você pode aplicar tudo sem comprar nada.</p>' +
+        '<p class="actions-note">É uma orientação inicial: dá para aplicar tudo sem comprar nada.</p>' +
       '</div>' +
 
       /* Logo depois do plano: como a planilha ajuda no caso da pessoa + primeiro botão de compra */
       recomendacaoPlanilha(state.answers) +
-
-      (SEASONAL.ativa
-        ? '<div class="season-card">' +
-            '<span class="season-tag">📅 ' + SEASONAL.titulo + '</span>' +
-            '<p>' + SEASONAL.texto + '</p>' +
-          '</div>'
-        : '') +
 
       /* ---------- Oferta ---------- */
       '<section class="offer-section" id="offerSection" aria-labelledby="offerTitle">' +
@@ -424,27 +409,12 @@
             ? 'Entre em 2027 com esse primeiro passo já dado.'
             : 'Transforme esse primeiro passo em uma organização que você consegue acompanhar.') +
         '</h2>' +
-        '<p class="offer-lead">A <strong>Planilha de Organização Financeira</strong> é uma planilha pronta no Google Planilhas para registrar o que entra e o que sai e acompanhar o seu mês em um só lugar. É a estrutura que as ações acima pedem, sem você precisar montar do zero.</p>' +
-
         '<figure class="demo-video">' +
           '<video controls playsinline preload="metadata" poster="assets/video/tutorial-poster.jpg" width="900" height="434">' +
             '<source src="assets/video/tutorial-planilha.mp4" type="video/mp4">' +
           '</video>' +
-          '<figcaption>Veja a planilha por dentro (3 min): este é o tutorial que acompanha a planilha, mostrando como fazer sua cópia e preencher o mês.</figcaption>' +
+          '<figcaption>Veja a planilha por dentro (3 min).</figcaption>' +
         '</figure>' +
-
-        '<div class="result-card features-card">' +
-          '<h3 class="features-title">O que a planilha tem</h3>' +
-          '<ul class="features-list">' +
-            '<li>' + checkIcon() + ' Uma aba por mês (janeiro a dezembro) mais uma aba de configuração</li>' +
-            '<li>' + checkIcon() + ' Resumo do mês: total de entradas, total de saídas e comparação com o mês anterior</li>' +
-            '<li>' + checkIcon() + ' "Restante para gastar": quanto ainda sobra depois do que já saiu</li>' +
-            '<li>' + checkIcon() + ' Gastos com categoria, forma de pagamento (débito/crédito), data e marcação de essencial</li>' +
-            '<li>' + checkIcon() + ' Contas do mês com valor planejado, valor pago e data, além do gráfico planejado vs. real</li>' +
-            '<li>' + checkIcon() + ' Reserva de emergência e metas (ex.: carro) com meta, reservado no mês e quanto falta</li>' +
-            '<li>' + checkIcon() + ' Reservas e investimentos registrados por tipo, e uso do débito e do crédito no mês</li>' +
-          '</ul>' +
-        '</div>' +
 
         depoimentosHTML() +
 
@@ -456,16 +426,17 @@
             '<span class="offer-price-meta">pagamento único</span>' +
           '</div>' +
           '<ul class="offer-includes">' +
-            '<li>' + checkIcon() + ' A Planilha de Organização Financeira (produto digital)</li>' +
-            '<li>' + checkIcon() + ' Tutorial em vídeo de como fazer sua cópia e preencher o mês</li>' +
-            '<li>' + checkIcon() + ' Feita no Google Planilhas: você faz uma cópia para o seu Google Drive e usa no computador ou no celular, pelo app do Google Planilhas</li>' +
-            '<li>' + checkIcon() + ' <span>Suporte por e-mail e WhatsApp<br><a class="offer-link" href="mailto:suporteplanilhass@gmail.com">suporteplanilhass@gmail.com</a></span></li>' +
+            '<li>' + checkIcon() + ' Planilha pronta no Google Planilhas, com uma aba por mês. Funciona no celular e no computador</li>' +
+            '<li>' + checkIcon() + ' Resumo do mês: entradas, saídas e o "Restante para gastar"</li>' +
+            '<li>' + checkIcon() + ' Gastos por categoria, contas do mês e gráfico planejado vs. real</li>' +
+            '<li>' + checkIcon() + ' Reserva de emergência e metas, com quanto ainda falta</li>' +
+            '<li>' + checkIcon() + ' Tutorial em vídeo e suporte por e-mail e WhatsApp</li>' +
           '</ul>' +
           '<div class="guarantee-strip">🛡️ Garantia incondicional de 7 dias: não gostou por qualquer motivo, é só pedir o reembolso</div>' +
           '<button class="btn btn-primary btn-large btn-pulse" id="finalCtaBtn" type="button">Quero minha planilha por R$17' + arrowIcon() + '</button>' +
         '</div>' +
 
-        '<p class="final-cta-note offer-note">Acesso imediato após a confirmação do pagamento. Pix ou cartão de crédito.</p>' +
+        '<p class="final-cta-note offer-note">Acesso imediato. Pix ou cartão.</p>' +
       '</section>' +
 
       '<div class="result-footer">' +

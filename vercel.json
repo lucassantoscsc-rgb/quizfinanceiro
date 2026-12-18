@@ -37,6 +37,10 @@
     {
       "source": "/acesso",
       "destination": "/acesso.html"
+    },
+    {
+      "source": "/contas",
+      "destination": "/contas.html"
     }
   ]
 }

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Sua planilha está pronta</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Kalam:wght@700&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: 'Inter'; src: url('assets/fonts/inter-var.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+:root { --papel:#f5f1e8; --papel-2:#ece6d8; --tinta:#15201d; --tinta-2:#4a544f; --verde:#1c7273; --marca:#ffd84d; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--papel); color: var(--tinta); font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; line-height: 1.5; }
+.wrap { max-width: 620px; margin: 0 auto; padding: 22px 20px 60px; }
+.marca { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: .92rem; }
+.marca-ico { width: 28px; height: 28px; border-radius: 7px; background: var(--verde); display: flex; align-items: flex-end; justify-content: center; gap: 2px; padding-bottom: 7px; }
+.marca-ico i { display: block; width: 3px; background: #fff; border-radius: 2px; }
+h1 { font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-size: clamp(2.2rem, 9vw, 3.2rem); line-height: 1.08; margin: 34px 0 12px; }
+h1 span { background: linear-gradient(transparent 58%, var(--marca) 58%, var(--marca) 92%, transparent 92%); }
+.lead { font-size: 1.1rem; color: var(--tinta-2); }
+.passos { list-style: none; margin: 34px 0 0; display: grid; gap: 28px; }
+.passo { display: grid; grid-template-columns: 40px 1fr; gap: 14px; }
+.num { width: 40px; height: 40px; border-radius: 50%; background: var(--tinta); color: #fff; display: grid; place-items: center; font-weight: 800; }
+.passo h2 { font-size: 1.15rem; margin: 6px 0 4px; }
+.passo p { color: var(--tinta-2); }
+.passo p b { color: var(--tinta); }
+.botao { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 14px; background: var(--verde); color: #fff;
+  text-decoration: none; font-weight: 800; font-size: 1.15rem; padding: 20px 22px; border-radius: 14px;
+  box-shadow: 0 14px 30px -12px rgba(15,79,80,.6); }
+.botao:active { transform: translateY(1px); }
+.dica-botao { font-size: .9rem; color: var(--tinta-2); text-align: center; margin-top: 8px; }
+/* tela do Google recriada */
+.tela { position: relative; margin-top: 14px; background: #fff; border-radius: 12px; padding: 18px 18px 22px; border: 1px solid #ddd6c6;
+  font-family: Arial, Helvetica, sans-serif; color: #202124; }
+.tela .g { display: flex; align-items: center; gap: 8px; color: #5f6368; font-size: 1.05rem; }
+.tela .g i { width: 18px; height: 14px; border-radius: 2px; background: #0f9d58; }
+.tela .t { font-size: 1.45rem; margin: 14px 0 12px; }
+.tela .aviso { background: #f9ab00; font-size: .78rem; padding: 8px 10px; border-radius: 3px; display: flex; gap: 8px; align-items: center; }
+.tela .p { font-size: .9rem; margin: 12px 0 14px; }
+.tela .bts { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.tela .azul { background: #4285f4; color: #fff; font-size: .82rem; font-weight: 700; padding: 8px 12px; border-radius: 3px;
+  outline: 3px solid var(--marca); outline-offset: 3px; }
+.tela .cinza { background: #f1f1f1; color: #444; font-size: .78rem; padding: 8px 10px; border-radius: 3px; border: 1px solid #ddd; }
+.seta { font-family: 'Kalam', cursive; color: #c0392b; font-size: 1.15rem; line-height: 1.2; margin-top: 12px; display: flex; gap: 6px; align-items: flex-start; }
+.seta svg { flex: none; margin-top: -6px; }
+.ok { font-size: .92rem; background: var(--papel-2); border-radius: 10px; padding: 10px 12px; margin-top: 10px; color: var(--tinta-2); }
+.caixa { margin-top: 40px; background: #fff; border-radius: 14px; padding: 20px; border: 1px solid #e3dccb; }
+.caixa h3 { font-size: 1.05rem; margin-bottom: 10px; }
+.caixa ul { padding-left: 18px; display: grid; gap: 8px; color: var(--tinta-2); }
+.caixa b { color: var(--tinta); }
+.ajuda { margin-top: 28px; text-align: center; color: var(--tinta-2); font-size: .95rem; }
+.ajuda a { color: var(--verde); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="marca"><span class="marca-ico"><i style="height:6px"></i><i style="height:10px"></i><i style="height:14px"></i></span> Planilha de Organização Financeira</div>
+
+  <h1>Sua planilha <span>está pronta</span></h1>
+  <p class="lead">Em 1 minuto ela fica salva no seu Google Drive, só sua, pronta para preencher. São 2 toques.</p>
+
+  <ol class="passos">
+    <li class="passo">
+      <div class="num">1</div>
+      <div>
+        <h2>Toque no botão abaixo</h2>
+        <p>Se o Google pedir, entre na sua conta Google (a do Gmail).</p>
+        <a class="botao" href="https://docs.google.com/spreadsheets/d/1zunRRjGeZnbAWUXk2Mq1ENvCOyKV6gE_mQmlkI0je3w/copy">Abrir minha planilha →</a>
+        <p class="dica-botao">Antes de tocar, leia o passo 2 para saber o que vai aparecer.</p>
+      </div>
+    </li>
+
+    <li class="passo">
+      <div class="num">2</div>
+      <div>
+        <h2>Vai abrir esta tela. Toque em <b>Fazer uma cópia</b></h2>
+        <p>Ela ainda não é a planilha. O aviso amarelo é normal, pode seguir.</p>
+        <div class="tela" aria-label="Tela do Google: Copiar documento">
+          <div class="g"><i></i> Google Sheets</div>
+          <div class="t">Copiar documento</div>
+          <div class="aviso">⚠ A funcionalidade e o arquivo do Apps Script anexado também vão ser copiados.</div>
+          <div class="p">Você deseja fazer uma cópia de <b>Projeto | Organização Financeira 2027</b>?</div>
+          <div class="bts"><span class="azul">Fazer uma cópia</span><span class="cinza">Ver o arquivo do Apps Script</span></div>
+          <div class="seta"><svg width="34" height="30" viewBox="0 0 34 30" fill="none"><path d="M30 28C22 22 12 18 6 5" stroke="#c0392b" stroke-width="2.5" stroke-linecap="round"/><path d="M2 11L6 4L12 9" stroke="#c0392b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>toque no botão azul</div>
+        </div>
+      </div>
+    </li>
+
+    <li class="passo">
+      <div class="num">3</div>
+      <div>
+        <h2>Pronto, é só preencher</h2>
+        <p>A sua planilha abre com o nome <b>Cópia de Projeto | Organização Financeira 2027</b>. Os meses (Janeiro a Dezembro) ficam nas <b>abas da parte de baixo</b>. Comece pela primeira aba, que explica tudo.</p>
+        <p class="ok">Faça a cópia só uma vez. Depois, abra sempre a sua cópia: no computador, pelo Google Drive; no celular, pelo app Planilhas Google.</p>
+      </div>
+    </li>
+  </ol>
+
+  <div class="caixa">
+    <h3>Está no celular?</h3>
+    <ul>
+      <li>Se o botão abrir o app e a tela do passo 2 não aparecer, abra esta página no <b>navegador</b> (Chrome ou Safari) e toque no botão de novo.</li>
+      <li>Depois de copiar, baixe o app <b>Planilhas Google</b> para usar a planilha no dia a dia.</li>
+      <li>Se o Google mostrar erro, entre com uma conta Google só (ou use uma aba anônima) e tente de novo.</li>
+    </ul>
+  </div>
+
+  <p class="ajuda">Travou em algum passo? Mande um print para <a href="mailto:suporteplanilhass@gmail.com">suporteplanilhass@gmail.com</a> que a gente te ajuda.</p>
+</div>
+</body>
+</html>

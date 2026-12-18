@@ -32,5 +32,11 @@
       "destination": "/vendas.html",
       "permanent": false
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/acesso",
+      "destination": "/acesso.html"
+    }
   ]
 }
